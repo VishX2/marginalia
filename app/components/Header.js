@@ -5,6 +5,7 @@ const links = [
     { name: "Science", href: "/science" },
     { name: "Mystery", href: "/mystery" },
     { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
