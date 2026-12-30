@@ -1,6 +1,7 @@
 export default function Hero() {
     return (
-        <section className="grid items-center gap-10 px-6 py-24 md:px-12 lg:grid-cols-[1fr_2fr_1fr]">
+        <section className="grid items-center gap-10 px-6 py-24 md:px-12 lg:grid-cols-[1fr_2fr_1fr] relative isolate overflow-hidden">
+            <div aria-hidden="true" className="flare -z-10" />
         <aside className="border-t border-royal pt-4 text-ash">
             <h2 className="font-display text-2xl text-violet">Science</h2>
             <p>Light from the early universe, released about 380,000 years after the Big Bang, can still be detected.</p>

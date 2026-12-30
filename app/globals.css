@@ -17,3 +17,38 @@
   --font-display: var(--font-cormorant);
   --font-body: var(--font-newsreader);
 }
+
+.flare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 70% 30%, rgb(185 155 203 / 0.45), transparent 22%),
+    radial-gradient(circle at 62% 45%, rgb(212 175 106 / 0.3), transparent 10%),
+    radial-gradient(circle at 48% 62%, rgb(185 155 203 / 0.25), transparent 6%),
+    radial-gradient(circle at 36% 76%, rgb(212 175 106 / 0.2), transparent 4%);
+  animation: flicker 6s ease-in-out infinite;
+}
+
+.flare::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF6A, #F0EAF2, #B99BCB, transparent);
+  filter: blur(1px);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.6; }
+  35% { opacity: 1; }
+  45% { opacity: 0.75; }
+  55% { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flare { animation: none; }
+}

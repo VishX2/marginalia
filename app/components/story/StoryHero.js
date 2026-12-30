@@ -3,7 +3,8 @@ import Meta from "./Meta";
 
 export default function StoryHero({ story }) {
     return (
-        <section className="relative border-b border-graphite">
+        <section className="relative border-b border-graphite overflow-hidden">
+            <div aria-hidden="true" className="flare" />
         <Image src={`/images/${story.slug}/hero.jpg`} alt="" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-void via-void/50 to-transparent" />
 
