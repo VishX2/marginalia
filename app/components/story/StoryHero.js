@@ -1,20 +1,19 @@
 import Image from "next/image";
+import Meta from "./Meta";
 
 export default function StoryHero({ story }) {
-    const date = new Date(story.created_at).toLocaleDateString("en-US", {
-        month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-    });
-
     return (
-        <section className="relative flex min-h-[26rem] items-center border-b border-graphite">
+        <section className="relative border-b border-graphite">
         <Image src={`/images/${story.slug}/hero.jpg`} alt="" fill preload sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-void via-void/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-void via-void/50 to-transparent" />
 
-        <div className="relative px-6 py-12 md:px-8">
-            <p className="text-violet">Biblical mysteries</p>
-            <h1 className="mt-3 max-w-sm font-display text-7xl font-semibold leading-none text-violet">{story.title}</h1>
+        <div className="relative mx-auto flex min-h-[22rem] w-full max-w-6xl flex-col justify-center px-8 py-10">
+            <p className="flex items-center gap-3 text-sm uppercase text-violet">
+            Biblical mysteries <span className="h-px w-24 bg-royal" />
+            </p>
+            <h1 className="mt-3 max-w-xs font-display text-7xl font-semibold leading-none text-violet">{story.title}</h1>
             <p className="mt-5 text-xl italic">{story.subtitle}</p>
-            <p className="mt-5 text-ash">{date} <span className="ml-4">2 min read</span></p>
+            <Meta story={story} />
         </div>
         </section>
     );
