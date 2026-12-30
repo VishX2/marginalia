@@ -15,7 +15,7 @@ export default function Header() {
             Marginalia
         </Link>
 
-        <nav className="flex gap-6 text-ash">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-ash">
             {links.map((link) => (
             <Link key={link.href} href={link.href} className="transition-colors hover:text-violet">
                 {link.name}

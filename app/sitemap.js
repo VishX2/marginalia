@@ -1,0 +1,10 @@
+import { stories } from "./data/stories";
+
+const site = "https://marginalia-mu-one.vercel.app/";
+
+export default function sitemap() {
+    const pages = ["", "/stories", "/science", "/mystery", "/about", "/contact"];
+    const storyPages = stories.map((story) => `/stories/${story.slug}`);
+
+    return [...pages, ...storyPages].map((path) => ({ url: `${site}${path}` }));
+}

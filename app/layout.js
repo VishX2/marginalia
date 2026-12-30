@@ -14,8 +14,11 @@ const newsreader = Newsreader({
 });
 
 export const metadata = {
-  title: "Marginalia",
-  description: "Old stories, read closely.",
+  title: {
+    default: "Marginalia",
+    template: "%s | Marginalia",
+  },
+  description: "Biblical stories explored through science, meaning and mystery.",
 };
 
 export default function RootLayout({ children }) {
