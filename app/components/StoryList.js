@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { stories } from "../data/stories";
+import { getStories } from "../lib/stories"
 import Image from "next/image";
 
-export default function StoryList() {
+export default async function StoryList() {
+    const stories = await getStories();
     return (
         <section className="px-6 py-16 md:px-12">
         <h2 className="font-display text-4xl font-semibold">Latest stories</h2>
@@ -16,7 +17,7 @@ export default function StoryList() {
                 >
                 <div className="relative aspect-video">
                     <Image
-                    src={story.image}
+                    src={`/images/${story.slug}.jpg`}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
