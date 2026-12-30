@@ -19,14 +19,14 @@ export default function LeftSidebar({ story }) {
     return (
         <aside className="space-y-8 lg:col-start-1 lg:row-start-1">
         <div>
-            <h2 className="font-display text-2xl text-violet">Related topics</h2>
+            <h2 className="font-display text-xl text-violet">Related topics</h2>
             {topics.map(([name, href]) => (
             <Link key={href} href={href} className="mt-3 block hover:text-violet">{name}</Link>
             ))}
         </div>
 
         <div className="border-t border-graphite pt-6">
-            <h2 className="font-display text-2xl text-violet">Explore more</h2>
+            <h2 className="font-display text-xl text-violet">Explore more</h2>
             {explore.map((item) => (
             <Link key={item.href} href={item.href} className="mt-4 block hover:text-violet">
                 <Image src={`/images/shared/${item.image}.jpg`} alt="" width={600} height={260} sizes="(min-width: 1024px) 25vw, 100vw" className="w-full" />
@@ -36,7 +36,7 @@ export default function LeftSidebar({ story }) {
         </div>
 
         <div className="border border-royal p-5">
-            <h2 className="font-display text-2xl text-violet">A reading path</h2>
+            <h2 className="font-display text-xl text-violet">A reading path</h2>
             <ol className="mt-4 space-y-4">
             {timeline.map(([title, text], index) => (
                 <li key={title} className="flex gap-3">

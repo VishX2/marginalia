@@ -9,7 +9,7 @@ const sections = [
 ];
 
 function Heading({ children }) {
-    return <h2 className="font-display text-2xl text-violet">{children}</h2>;
+    return <h2 className="font-display text-xl text-violet">{children}</h2>;
     }
 
     export default function RightSidebar({ story }) {

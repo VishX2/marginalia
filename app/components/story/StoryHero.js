@@ -7,7 +7,7 @@ export default function StoryHero({ story }) {
         <Image src={`/images/${story.slug}/hero.jpg`} alt="" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-void via-void/50 to-transparent" />
 
-        <div className="relative mx-auto flex min-h-[22rem] w-full max-w-6xl flex-col justify-center px-8 py-10">
+        <div className="relative mx-auto flex min-h-[22rem] w-full max-w-7xl flex-col justify-center px-8 py-10">
             <p className="flex items-center gap-3 text-sm uppercase text-violet">
             Biblical mysteries <span className="h-px w-24 bg-royal" />
             </p>

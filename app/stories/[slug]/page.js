@@ -31,7 +31,7 @@ async function Story({ params }) {
         <main className="flex-1">
         <StoryHero story={story} />
 
-        <div className="mx-auto grid w-full max-w-6xl items-start gap-12 px-8 py-8 lg:grid-cols-[15rem_1fr_15rem]">
+        <div className="mx-auto grid w-full max-w-7xl items-start gap-8 px-8 py-8 lg:grid-cols-[11rem_minmax(0,1fr)_12rem]">
             <div className="min-w-0 lg:col-start-2 lg:row-start-1">
             <StoryArticle story={story} />
             </div>

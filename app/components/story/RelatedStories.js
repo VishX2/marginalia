@@ -5,7 +5,7 @@ export default function RelatedStories({ stories, currentSlug }) {
     const related = stories.filter((story) => story.slug !== currentSlug).slice(0, 3);
 
     return (
-        <section className="mx-auto w-full max-w-6xl border-t border-graphite px-8 py-8">
+        <section className="mx-auto w-full max-w-7xl border-t border-graphite px-8 py-8">
         <h2 className="font-display text-2xl text-violet">Related stories</h2>
 
         <div className="mt-4 grid gap-5 md:grid-cols-3">
