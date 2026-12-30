@@ -2,6 +2,7 @@ export const stories = [
   {
     slug: "red-sea",
     title: "The parting of the sea",
+    image: "/images/red-sea.jpg",
     reference: "Exodus 14",
     summary: "A strong east wind, a trapped people and a path through the water.",
     text: "The Israelites are trapped between Pharaoh's army and the sea. Moses stretches out his hand, a strong east wind blows all night, and the water divides. They cross on dry ground, and the returning water covers their pursuers.",
@@ -13,6 +14,7 @@ export const stories = [
   {
     slug: "star-of-bethlehem",
     title: "The star of Bethlehem",
+    image: "/images/star-of-bethlehem.jpg",
     reference: "Matthew 2",
     summary: "Was it a comet, a meeting of planets or a sign beyond astronomy?",
     text: "Wise men from the east see a star and travel to Jerusalem, asking for a newborn king. King Herod is troubled. The star leads them on to Bethlehem, where they find the child and offer gold, frankincense and myrrh.",
@@ -24,6 +26,7 @@ export const stories = [
   {
     slug: "writing-on-the-wall",
     title: "The writing on the wall",
+    image: "/images/writing-on-the-wall.jpg",
     reference: "Daniel 5",
     summary: "A royal feast, a mysterious hand and a warning no one could read.",
     text: "King Belshazzar drinks from vessels taken from the Jerusalem temple. A hand appears and writes on the wall. His wise men cannot explain it, but Daniel reads it: the king has been weighed and found wanting. That night Belshazzar is killed.",

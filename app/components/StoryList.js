@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { stories } from "../data/stories";
+import Image from "next/image";
 
 export default function StoryList() {
     return (
@@ -11,11 +12,22 @@ export default function StoryList() {
             <Link
                 key={story.slug}
                 href={`/stories/${story.slug}`}
-                className="border border-graphite bg-obsidian p-6 transition-colors hover:border-violet"
-            >
-                <p className="text-lavender">{story.reference}</p>
-                <h3 className="mt-3 font-display text-3xl">{story.title}</h3>
-                <p className="mt-3 text-ash">{story.summary}</p>
+                className="border border-graphite bg-obsidian transition-colors hover:border-violet"
+                >
+                <div className="relative aspect-video">
+                    <Image
+                    src={story.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
+                    />
+                </div>
+                <div className="p-6">
+                    <p className="text-lavender">{story.reference}</p>
+                    <h3 className="mt-3 font-display text-3xl">{story.title}</h3>
+                    <p className="mt-3 text-ash">{story.summary}</p>
+                </div>
             </Link>
             ))}
         </div>
