@@ -60,12 +60,14 @@ export default function StoryArticle({ story }) {
         <Section id="archaeology" title="Archaeological evidence" text={story.archaeology} image={`${folder}/archaeology.jpg`} imageLeft />
         <Section id="meaning" title="The deeper meaning" text={story.meaning} image={`${folder}/meaning.jpg`} />
 
-        {story.quote && (
-            <blockquote className="mt-12 text-center">
-            <p className="font-display text-2xl italic">“{story.quote}”</p>
-            <footer className="mt-2 text-lavender">{story.quote_ref}</footer>
-            </blockquote>
-        )}
+        {[["Connections", story.connections], ["Mystery", story.mystery]].map(([title, text]) =>
+            text ? (
+                <section key={title} className="mt-8">
+                <h2 className="font-display text-2xl text-violet">{title}</h2>
+                <p className="mt-2 text-ash">{text}</p>
+                </section>
+            ) : null
+        )} 
         </article>
     );
 }
