@@ -5,6 +5,7 @@ import StoryArticle from "../../components/story/StoryArticle";
 import { getStories } from "../../lib/stories";
 import LeftSidebar from "../../components/story/LeftSidebar";
 import RightSidebar from "../../components/story/RightSidebar";
+import RelatedStories from "../../components/story/RelatedStories";
 
 export async function generateStaticParams() {
     const stories = await getStories();
@@ -35,7 +36,9 @@ export async function generateStaticParams() {
                 <StoryArticle story={story} />
                 <LeftSidebar story={story} />
                 <RightSidebar story={story} />
+                
             </div>
+            <RelatedStories stories={stories} currentSlug={slug} />
         </div>
         </main>
     );
