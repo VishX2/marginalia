@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { stories } from "../data/stories";
 
-export default function StorySearch() {
+export default function StorySearch({ stories }) {
     const [query, setQuery] = useState("");
     const words = query.trim().toLowerCase();
 
@@ -25,11 +24,7 @@ export default function StorySearch() {
 
         <div className="mt-8 border-t border-graphite">
             {results.map((story) => (
-            <Link
-                key={story.slug}
-                href={`/stories/${story.slug}`}
-                className="group block border-b border-graphite py-8"
-            >
+            <Link key={story.slug} href={`/stories/${story.slug}`} className="group block border-b border-graphite py-8">
                 <p className="text-lavender">{story.reference}</p>
                 <h2 className="font-display text-4xl group-hover:text-violet">{story.title}</h2>
                 <p className="mt-2 text-ash">{story.summary}</p>
@@ -37,9 +32,7 @@ export default function StorySearch() {
             ))}
         </div>
 
-        {results.length === 0 && (
-            <p className="mt-6 text-ash">No stories match. Try a different word.</p>
-        )}
+        {results.length === 0 && <p className="mt-6 text-ash">No stories match. Try a different word.</p>}
         </>
     );
 }

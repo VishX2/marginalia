@@ -1,8 +1,9 @@
-import { stories } from "./data/stories";
+import { getStories } from "./lib/stories";
 
 const site = "https://marginalia-mu-one.vercel.app/";
 
-export default function sitemap() {
+export default async function sitemap() {
+    const stories = await getStories();
     const pages = ["", "/stories", "/science", "/mystery", "/about", "/contact"];
     const storyPages = stories.map((story) => `/stories/${story.slug}`);
 

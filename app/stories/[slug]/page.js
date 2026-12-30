@@ -1,11 +1,10 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { stories } from "../../data/stories";
+import { notFound } from "next/navigation";
 import StoryHero from "../../components/story/StoryHero";
+import { getStories } from "../../lib/stories";
 
-
-export function generateStaticParams() {
+export async function generateStaticParams() {
+    const stories = await getStories();
     return stories.map((story) => ({ slug: story.slug }));
 }
 
@@ -19,24 +18,14 @@ export default function StoryPage({ params }) {
 
 async function Story({ params }) {
     const { slug } = await params;
+    const stories = await getStories();
     const story = stories.find((item) => item.slug === slug);
 
     if (!story) notFound();
 
     return (
         <main className="flex-1">
-            <StoryHero story={story} />
+        <StoryHero story={story} />
         </main>
-    );
-}
-
-function Note({ title, text }) {
-    if (!text) return null;
-
-    return (
-        <div className="border-t border-royal pt-4">
-        <h2 className="font-display text-2xl text-violet">{title}</h2>
-        <p className="mt-2 text-ash">{text}</p>
-        </div>
     );
 }
