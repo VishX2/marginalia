@@ -1,37 +1,29 @@
-export default function StoryPage({ params }) {
+import Link from "next/link";
+import { stories } from "../data/stories";
+
+export const metadata = {
+    title: "Stories | Marginalia",
+};
+
+export default function StoriesPage() {
     return (
-        <Suspense fallback={<main className="flex-1 p-16 text-center text-ash">Opening the story...</main>}>
-        <Story params={params} />
-        </Suspense>
-    );
-}
+        <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-16">
+            <h1 className="font-display text-6xl font-semibold">Stories</h1>
+            <p className="mt-4 text-xl text-ash">Read the story, then explore its margins.</p>
 
-async function Story({ params }) {
-    const { slug } = await params;
-    const story = stories.find((item) => item.slug === slug);
-
-    if (!story) notFound();
-
-    return (
-        <main className="flex-1 grid content-start gap-10 px-6 py-16 md:px-12 lg:grid-cols-[1fr_2fr_1fr]">
-            <article className="lg:col-start-2 lg:row-start-1">
-                <Link href="/stories" className="text-violet hover:underline">
-                Back to all stories
+            <div className="mt-12 border-t border-graphite">
+                {stories.map((story) => (
+                <Link
+                    key={story.slug}
+                    href={`/stories/${story.slug}`}
+                    className="group block border-b border-graphite py-8"
+                >
+                    <p className="text-lavender">{story.reference}</p>
+                    <h2 className="font-display text-4xl group-hover:text-violet">{story.title}</h2>
+                    <p className="mt-2 text-ash">{story.summary}</p>
                 </Link>
-                <p className="mt-8 text-lavender">{story.reference}</p>
-                <h1 className="mt-2 font-display text-5xl font-semibold">{story.title}</h1>
-                <p className="mt-8 text-xl leading-relaxed">{story.text}</p>
-            </article>
-
-            <aside className="space-y-8 lg:col-start-1 lg:row-start-1">
-                <Note title="Science" text={story.science} />
-                <Note title="Mystery" text={story.mystery} />
-            </aside>
-
-            <aside className="space-y-8 lg:col-start-3 lg:row-start-1">
-                <Note title="Meaning" text={story.meaning} />
-                <Note title="Connections" text={story.connections} />
-            </aside>
+                ))}
+            </div>
         </main>
     );
 }
