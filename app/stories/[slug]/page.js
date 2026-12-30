@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import StoryHero from "../../components/story/StoryHero";
 import StoryArticle from "../../components/story/StoryArticle";
 import { getStories } from "../../lib/stories";
+import LeftSidebar from "../../components/story/LeftSidebar";
+import RightSidebar from "../../components/story/RightSidebar";
 
 export async function generateStaticParams() {
     const stories = await getStories();
@@ -30,7 +32,9 @@ export async function generateStaticParams() {
 
         <div className="grid gap-10 px-6 py-8 md:px-8 lg:grid-cols-[1fr_2fr_1fr]">
             <div className="lg:col-start-2">
-            <StoryArticle story={story} />
+                <StoryArticle story={story} />
+                <LeftSidebar story={story} />
+                <RightSidebar story={story} />
             </div>
         </div>
         </main>
