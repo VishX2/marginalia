@@ -36,9 +36,14 @@ export default function StoryArticle({ story }) {
         <p className="mt-3 text-lavender">{story.reference}</p>
 
         <section id="story">
-            <p className="mt-6 text-lg leading-relaxed first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-none first-letter:text-violet">
-            {story.body}
-            </p>
+            {(story.body ?? "").split(/\n\s*\n/).map((paragraph, index) => (
+                <p
+                    key={index}
+                    className={`mt-5 text-lg leading-relaxed ${index === 0 ? "first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-none first-letter:text-violet" : ""}`}
+                >
+                    {paragraph}
+                </p>
+            ))}
 
             <figure className="mt-8">
             <Image
