@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Sparkle } from "lucide-react";
 
 const links = [
     { name: "Stories", href: "/stories" },
@@ -11,7 +12,8 @@ const links = [
 export default function Header() {
     return (
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-graphite px-6 py-5 md:px-12">
-        <Link href="/" className="font-display text-3xl font-semibold">
+        <Link href="/" className="flex items-center gap-2 font-display text-3xl font-semibold">
+            <Sparkle size={22} aria-hidden="true" className="fill-violet text-violet drop-shadow-[0_0_6px_var(--color-violet)]" />
             Marginalia
         </Link>
 
